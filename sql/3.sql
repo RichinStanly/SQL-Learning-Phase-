@@ -1,0 +1,16 @@
+show databases;
+use may_ds3;
+show tables;
+describe customer1;
+create view cdata as select fname,lname,age,prof from customer1 ;
+select * from cdata;
+select fname,lname,age,prof from customer1 where age>50;
+select fname,lname,age,prof,loc from customer1 where age BETWEEN 25 AND 40;
+select fname,lname,age,prof from customer1 where loc='india' ;
+select fname,lname,age,prof from customer1 where loc='india' limit 3 ;
+select fname,lname,age,prof from customer1 where loc='india' and prof='doctor' order by age desc limit 2;
+select fname,lname,age,prof from customer1 where loc='uk' order by age desc limit 10;
+select fname,lname,age,prof from customer1 where loc='us' and age>60;
+create view pdata as select fname,lname,age,prof from customer1 where prof='pilot' limit 5;
+select * from pdata;
+select fname,lname,age,prof from customer1 where prof='pilot' order by age  limit 1;
